@@ -1,142 +1,177 @@
 "use client";
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import ProjectTag from "./ProjectTag";
-import { motion, useInView } from "framer-motion";
 
+/*
+  - tag: categorias do filtro ("Todos" é automático, não precisa colocar)
+  - techs: aparecem como etiquetas no card (opcional)
+  - gitUrl / previewUrl: use null quando não houver — o botão some sozinho
+*/
 const projectsData = [
-  {
+   {
     id: 1,
-    title: "Controle de entrada e saída -  Reconhecimento Facial",
-    description: "Projeto de controle de entrada e saída de pessoas utilizando reconhecimento facial. O sistema permite que os usuários registrem suas entradas e saídas de forma rápida e segura, utilizando a tecnologia de reconhecimento facial para autenticação. Feito com Python.",
-    image: "/images/projects/6.png",
-    tag: ["Todos", "Desktop"],
-    gitUrl: "https://github.com/delcisp/backend_ponto",
-    previewUrl: "/",
+    title: "Nice Store",
+    description: "Aplicação Full Stack de e-commerce desenvolvida com Laravel, com gerenciamento de produtos, criação de pedidos, cálculo automático de frete e integração com gateway de pagamento PIX.",
+    image: "/images/projects/nice_store_project.png",
+    tag: ["API", "Web"],
+    techs: ["PHP", "Laravel"],
+    gitUrl: "https://github.com/delcisp/nice-store",
+    previewUrl: null,
   },
+  
   {
     id: 2,
     title: "DiariaFácil",
-    description: "Projeto de contrato de serviços domésticos, onde o usuário pode contratar diaristas para realizar serviços em sua residência. O sistema permite que os usuários encontrem profissionais qualificados, agendem serviços e realizem pagamentos de forma segura. Feito com PHP e Laravel.",
+    description:
+      "Plataforma de contratação de serviços domésticos: o usuário encontra diaristas qualificadas, agenda serviços e realiza pagamentos de forma segura.",
     image: "/images/diariaFacil.png",
-    tag: ["Todos", "Web"],
+    tag: ["Web"],
+    techs: ["PHP", "Laravel"],
     gitUrl: "https://github.com/delcisp/diariaFacil",
-    previewUrl: "/",
+    previewUrl: null,
   },
   {
-    id: 3, 
+    id: 3,
     title: "Oka Studio",
-    description: "Site institucional para Oka Studio, um estúdio de design e desenvolvimento web. O site apresenta informações sobre os serviços oferecidos, portfólio de projetos anteriores e uma seção de contato para potenciais clientes. Feito com Lovable.",
+    description:
+      "Site institucional para o Oka Studio, estúdio de design e desenvolvimento web, com serviços, portfólio de projetos e seção de contato.",
     image: "/images/projects/new_oka_project.png",
-    tag: ["Todos", "Vibe Coding"],
+    tag: ["Vibe Coding", "Web"],
+    techs: ["Lovable"],
     gitUrl: "https://github.com/delcisp/oka-project",
-    previewUrl: "github.com/delcisp"
+    previewUrl: null, // TODO: coloque aqui o link do site publicado (com https://)
   },
   {
     id: 4,
     title: "Studio Daiana Pinheiro",
-    description: "Project 4 description",
-    image: "/images/projects/4.png",
-    tag: ["Todos", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
+    description: "Site para o Studio Daiana Pinheiro.", // TODO: descrever melhor
+    image: "",
+    tag: ["Web"],
+    techs: [],
+    gitUrl: null,
+    previewUrl: null,
   },
   {
     id: 5,
-    title: "Api de Delivery",
-    description: "Authentication and CRUD operations",
-    image: "/images/projects/5.png",
-    tag: ["Todos", "Desktop"],
-    gitUrl: "https://github.com/delcisp/apidedelivery",
-    previewUrl: "/",
+    title: "Amanda Pontes - Personal Trainer",
+    description: "Site institucional para Amanda Pontes, personal trainer, com informações sobre serviços, planos de treino e contato.",
+    image: "/images/projects/amanda_pontes_project.png",
+    tag: ["Vibe Coding", "Web"],
+    techs: ["Lovable"],
+    gitUrl: "https://github.com/delcisp/nice-store",
+    previewUrl: null,
   },
+
   {
     id: 6,
-    title: "Crud com React e Laravel",
-    description: "Project 5 description",
-    image: "/images/projects/6.png",
-    tag: ["Todos", "Web"],
+    title: "CRUD com React e Laravel",
+    description:
+      "Aplicação CRUD com front-end em React consumindo uma API construída em Laravel.",
+    image: "",
+    tag: ["Web"],
+    techs: ["React", "Laravel"],
     gitUrl: "https://github.com/delcisp/crud-react-laravel",
-    previewUrl: "/",
+    previewUrl: null,
   },
   {
     id: 7,
     title: "Delmodoro",
-    description: "Project 5 description",
-    image: "/images/projects/6.png",
-    tag: ["Todos", "Web"],
+    description: "Timer no estilo Pomodoro para organizar ciclos de foco e pausa.",
+    image: "",
+    tag: ["Web"],
+    techs: [],
     gitUrl: "https://github.com/delcisp/chronos-pomo",
-    previewUrl: "/",
+    previewUrl: null,
   },
-  
+   {
+    id: 8,
+    title: "API de Delivery",
+    description: "API de delivery com autenticação de usuários e operações CRUD.",
+    image: "",
+    tag: ["API"],
+    techs: [],
+    gitUrl: "https://github.com/delcisp/apidedelivery",
+    previewUrl: null,
+  },
+
+  {
+    id: 9,
+    title: "Controle de entrada e saída - Reconhecimento Facial",
+    description:
+      "Sistema de controle de entrada e saída de pessoas com reconhecimento facial. Permite registrar entradas e saídas de forma rápida e segura, usando o rosto como autenticação.",
+    image: "",
+    tag: ["Desktop"],
+    techs: ["Python"],
+    gitUrl: "https://github.com/delcisp/backend_ponto",
+    previewUrl: null,
+  },
 ];
 
+// Os filtros são gerados a partir dos próprios projetos
+const TAGS = ["Todos", ...new Set(projectsData.flatMap((p) => p.tag))];
+const DEFAULT_PROJECT_IMAGE = "/images/projects/default_project.png";
 const ProjectsSection = () => {
   const [tag, setTag] = useState("Todos");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
-  const handleTagChange = (newTag) => {
-    setTag(newTag);
-  };
-
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y: 50, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
+  const filteredProjects =
+    tag === "Todos"
+      ? projectsData
+      : projectsData.filter((project) => project.tag.includes(tag));
 
   return (
-    <section id="projects">
-      <h2 className="text-center text-4xl font-bold text-[var(--ice-white)] mt-4 mb-8 md:mb-12">
-        Meus projetos
-      </h2>
-      <div className="text-[var(--ice-white)] flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Todos"
-          isSelected={tag === "Todos"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Desktop"
-          isSelected={tag === "Desktop"}
-        />
-        <ProjectTag 
-        onClick={handleTagChange} 
-        name="Vibe Coding"
-        isSelected={tag === "Vibe Coding"}
-        />
+    <section id="projects" className="py-8 sm:py-16">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center"
+      >
+        <h2 className="mb-3 mt-4 text-4xl font-bold text-[var(--ice-white)]">
+          Meus projetos
+        </h2>
+        <p className="mx-auto max-w-xl text-[var(--secondary-gray)]">
+          Uma seleção de sistemas e sites que desenvolvi, do back-end à interface.
+        </p>
+      </motion.div>
 
-      </div>
-      <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {filteredProjects.map((project, index) => (
-          <motion.li
-            key={index}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? "animate" : "initial"}
-            transition={{ duration: 0.3, delay: index * 0.4 }}
-          >
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
+      <div className="flex flex-wrap items-center justify-center gap-2 py-8 text-[var(--ice-white)]">
+        {TAGS.map((name) => (
+          <ProjectTag
+            key={name}
+            name={name}
+            onClick={setTag}
+            isSelected={tag === name}
+          />
         ))}
-      </ul>
+      </div>
+
+      <motion.ul layout className="grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project, index) => (
+            <motion.li
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.4, delay: (index % 3) * 0.12 }}
+            >
+              <ProjectCard
+                title={project.title}
+                description={project.description}
+                imgUrl={project.image || "/images/projects/default_project.png"}
+                gitUrl={project.gitUrl}
+                previewUrl={project.previewUrl}
+                techs={project.techs}
+              />
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
     </section>
   );
 };

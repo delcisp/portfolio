@@ -2,33 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Se o seu globals.css já define essas variáveis com outras cores,
+  mantenha os SEUS valores — os componentes só dependem dos nomes.
+*/
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-  --main-red: #871e13;
-  --main-black: #121214;
-  --main-gray: #1C1C21;
-  --main-gray-graphite: #34343C;
-  --ice-white: #F2F0EE;
-  --hover-red: #A63A2B;
-  --secondary-gray: #A7A3A0;
+  --main-black: #121212;
+  --main-red: #dc2626;
+  --hover-red: #f87171;
+  --ice-white: #f1f5f9;
+  --text-white: #ffffff;
+  --secondary-gray: #adb7be;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+html {
+  scroll-padding-top: 6rem; /* compensa a navbar fixa ao clicar nos links */
+}
+
+::selection {
+  background: var(--main-red);
+  color: var(--text-white);
+}
+
+/* Barra de rolagem discreta no tema escuro */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--main-black);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-red);
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

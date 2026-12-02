@@ -1,61 +1,112 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence } from "framer-motion";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import NavLink from "./NavLink";
-import { Bars3Icon } from "@heroicons/react/24/solid";
 import MenuOverlay from "./MenuOverlay";
 
 const NavLinks = [
-    {
-        title: "Sobre",
-        path: "#about",
-    },
-    {
-        title: "Projetos",
-        path: "#projects",
-    },
-    {
-        title: "Contatos",
-        path: "#contact",
-    }
-]
+  { title: "Sobre", path: "#about" },
+  { title: "Projetos", path: "#projects" },
+  { title: "Contato", path: "#contact" },
+];
 
 const Navbar = () => {
-    const [navbarOpen, setNavbarOpen] = useState(false);
-    return (
-        <nav className="fixed top-0 left-0 right-0 z-10 bg-[#121212] bg-opacity-100">
-            <div className="flex flex-wrap items-center justify-between mx-auto px-4 py-2">
+  const [navbarOpen, setNavbarOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
-                <Link href="/" className="flex items-center">
-                    <Image src="/images/logo-icon.svg" alt="Logo" width={48} height={48} className="w-10 h-10 md:w-14 md:h-14" priority />
-                </Link>
-                <div className="mobile-menu block md:hidden">
-                    {
-                        !navbarOpen ? (
-                            <button onClick={() => setNavbarOpen(true)} className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white ">
-                                <Bars3Icon className="h-5 w-5" />
-                            </button>
-                        ) : (
-                            <button onClick={() => setNavbarOpen(false)} className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white ">
-                                <Bars3Icon className="h-5 w-5" />
-                            </button>
-                        )}
-                </div>
-                <div className="menu hidden md:block md:w-auto" id="navbar">
-                    <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
-                        {
-                            NavLinks.map((link, index) => (
-                                <li key={index}>
-                                    <NavLink href={link.path} title={link.title} />
-                                </li>
-                            ))
-                        }
-                    </ul>
-                </div>
-            </div>
-            {navbarOpen ? <MenuOverlay links={NavLinks} /> : null}
-        </nav>
-    )
-}
+  // Fundo com blur quando a página rola
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Destaca no menu a seção que está visível na tela
+  useEffect(() => {
+    const sections = NavLinks.map((link) =>
+      document.querySelector(link.path)
+    ).filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setNavbarOpen(false);
+  const solidBackground = scrolled || navbarOpen;
+
+  return (
+    <nav
+      className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 ${
+        solidBackground
+          ? "border-white/10 bg-[#121212]/90 shadow-lg backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="container mx-auto flex items-center justify-between px-6 py-2 sm:px-12">
+        <Link href="/" className="flex items-center" aria-label="Página inicial">
+          <Image
+            src="/images/logo-icon.svg"
+            alt="Logo Delciane Pinheiro"
+            width={48}
+            height={48}
+            className="h-10 w-10 transition-transform duration-300 hover:scale-110 md:h-14 md:w-14"
+            priority
+          />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setNavbarOpen((open) => !open)}
+          aria-label={navbarOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={navbarOpen}
+          aria-controls="mobile-menu"
+          className="flex items-center rounded border border-slate-200 px-3 py-2 text-slate-200 transition-colors hover:border-[var(--main-red)] hover:text-white md:hidden"
+        >
+          {navbarOpen ? (
+            <XMarkIcon className="h-5 w-5" />
+          ) : (
+            <Bars3Icon className="h-5 w-5" />
+          )}
+        </button>
+
+        <ul className="hidden md:flex md:items-center md:space-x-8">
+          {NavLinks.map((link) => (
+            <li key={link.path}>
+              <NavLink
+                href={link.path}
+                title={link.title}
+                active={activeSection === link.path}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <AnimatePresence>
+        {navbarOpen && (
+          <MenuOverlay
+            links={NavLinks}
+            activeSection={activeSection}
+            onLinkClick={closeMenu}
+          />
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+};
+
 export default Navbar;
