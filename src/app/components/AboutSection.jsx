@@ -3,7 +3,7 @@ import React, { useTransition, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import TabButton from "./TabButton";
-
+import { asset } from '../../lib/asset';
 const STACKS = [
   { group: "Front-end", items: ["JavaScript", "React.js", "Next.js", "Bootstrap", "Tailwind CSS"] },
   { group: "Back-end", items: ["PHP", "Laravel", "Node.js", "Python"] },
@@ -150,7 +150,7 @@ const AboutSection = () => {
         >
           <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-[var(--main-red)] to-transparent opacity-20 blur-2xl" />
           <Image
-            src="/images/about-image.jpg"
+            src={asset('/images/about-image.jpg')}
             alt="Delciane Pinheiro trabalhando"
             width={500}
             height={500}

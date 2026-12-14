@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowDownTrayIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { asset } from '../../lib/asset';
 
 const HeroSection = () => {
   return (
@@ -82,7 +83,7 @@ const HeroSection = () => {
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[var(--main-red)] to-transparent opacity-40 blur-3xl" />
             <div className="relative h-full w-full rounded-full bg-[#181818] ring-1 ring-white/10">
               <Image
-                src="/images/hero-image.png"
+              src={asset('/images/hero-image.png')}
                 alt="Foto de Delciane Pinheiro"
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                 width={500}

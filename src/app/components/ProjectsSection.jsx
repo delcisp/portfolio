@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import ProjectTag from "./ProjectTag";
+import { asset } from '../../lib/asset';
 
 const projectsData = [
    {
@@ -158,7 +159,7 @@ const ProjectsSection = () => {
               <ProjectCard
                 title={project.title}
                 description={project.description}
-                imgUrl={project.image || "/images/projects/default_project.png"}
+                imgUrl={asset(project.image || "/images/projects/default_project.png")}
                 gitUrl={project.gitUrl}
                 previewUrl={project.previewUrl}
                 techs={project.techs}

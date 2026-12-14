@@ -6,6 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import NavLink from "./NavLink";
 import MenuOverlay from "./MenuOverlay";
+import { asset } from '../../lib/asset';
 
 const NavLinks = [
   { title: "Sobre", path: "#about" },
@@ -59,7 +60,7 @@ const Navbar = () => {
       <div className="container mx-auto flex items-center justify-between px-6 py-2 sm:px-12">
         <Link href="/" className="flex items-center" aria-label="Página inicial">
           <Image
-            src="/images/logo-icon.svg"
+            src={asset('/images/logo-icon.svg')}
             alt="Logo Delciane Pinheiro"
             width={48}
             height={48}
