@@ -4,11 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import ProjectTag from "./ProjectTag";
 
-/*
-  - tag: categorias do filtro ("Todos" é automático, não precisa colocar)
-  - techs: aparecem como etiquetas no card (opcional)
-  - gitUrl / previewUrl: use null quando não houver — o botão some sozinho
-*/
 const projectsData = [
    {
     id: 1,
@@ -41,12 +36,12 @@ const projectsData = [
     tag: ["Vibe Coding", "Web"],
     techs: ["Lovable"],
     gitUrl: "https://github.com/delcisp/oka-project",
-    previewUrl: null, // TODO: coloque aqui o link do site publicado (com https://)
+    previewUrl: "https://oka-studio.lovable.app/"
   },
   {
     id: 4,
     title: "Studio Daiana Pinheiro",
-    description: "Site para o Studio Daiana Pinheiro.", // TODO: descrever melhor
+    description: "Site institucional para o Studio Daiana Pinheiro, estúdio de estética.", 
     image: "",
     tag: ["Web"],
     techs: [],
@@ -61,7 +56,7 @@ const projectsData = [
     tag: ["Vibe Coding", "Web"],
     techs: ["Lovable"],
     gitUrl: "https://github.com/delcisp/nice-store",
-    previewUrl: null,
+    previewUrl: "https://amanda-pontes.app/",
   },
 
   {
@@ -109,7 +104,7 @@ const projectsData = [
   },
 ];
 
-// Os filtros são gerados a partir dos próprios projetos
+
 const TAGS = ["Todos", ...new Set(projectsData.flatMap((p) => p.tag))];
 const DEFAULT_PROJECT_IMAGE = "/images/projects/default_project.png";
 const ProjectsSection = () => {
