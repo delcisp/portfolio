@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import ProjectTag from "./ProjectTag";
-import { asset } from '../../lib/asset';
 
 const projectsData = [
    {

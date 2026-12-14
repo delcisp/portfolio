@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-
+import { asset } from '../../lib/asset';
 const Footer = () => {
   return (
     <footer className="border-t border-white/10 text-[var(--secondary-gray)]">
