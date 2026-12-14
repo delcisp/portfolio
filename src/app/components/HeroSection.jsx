@@ -50,18 +50,20 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="#contact"
+            <a
+              href="https://www.linkedin.com/in/delciane-pinheiro-0a819524b/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[var(--main-red)] via-[var(--hover-red)] to-[var(--main-red)] px-6 py-3 font-medium text-[var(--ice-white)] shadow-[0_0_25px_-8px_var(--main-red)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_35px_-5px_var(--main-red)] sm:w-fit"
             >
               Me contrate
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            </a>
 
-            {/* Coloque o arquivo do currículo em /public/cv.pdf */}
+
             <a
-              href="/cv.pdf"
-              download
+              href={asset('/cv.pdf')}
+              download="CV-Delciane-Pinheiro.pdf"
               className="w-full rounded-full bg-gradient-to-br from-[var(--main-red)] via-[var(--hover-red)] to-[var(--main-red)] p-1 text-[var(--ice-white)] transition-transform duration-300 hover:scale-[1.03] sm:w-fit"
             >
               <span className="flex items-center justify-center gap-2 rounded-full bg-[var(--main-black)] px-5 py-2 transition-colors duration-300 hover:bg-[#1f1f1f]">
@@ -83,7 +85,7 @@ const HeroSection = () => {
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[var(--main-red)] to-transparent opacity-40 blur-3xl" />
             <div className="relative h-full w-full rounded-full bg-[#181818] ring-1 ring-white/10">
               <Image
-              src={asset('/images/hero-image.png')}
+                src={asset('/images/hero-image.png')}
                 alt="Foto de Delciane Pinheiro"
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                 width={500}
