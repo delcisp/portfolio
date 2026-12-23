@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { ArrowDownTrayIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import CvMenu from "./CvMenu";
 import { asset } from '../../lib/asset';
 
 const HeroSection = () => {
@@ -15,7 +16,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="col-span-7 place-self-center text-center sm:text-left"
+          className="relative z-10 col-span-7 place-self-center text-center sm:text-left"
         >
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1 text-sm text-[var(--secondary-gray)]">
             <span className="h-2 w-2 rounded-full bg-[var(--main-red)]" />
@@ -62,16 +63,7 @@ const HeroSection = () => {
               </span>
             </a>
 
-            <a
-              href={asset('/cv.pdf')}
-              download="CV-Delciane-Pinheiro.pdf"
-              className="group inline-flex h-14 w-full items-center justify-between gap-4 whitespace-nowrap rounded-full border border-white/15 bg-white/5 pl-7 pr-2 font-semibold text-[var(--ice-white)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--main-red)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hover-red)] active:translate-y-0 sm:w-auto"
-            >
-              Download CV
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[var(--hover-red)] transition-colors duration-300 group-hover:bg-[var(--main-red)] group-hover:text-white">
-                <ArrowDownTrayIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" />
-              </span>
-            </a>
+            <CvMenu />
           </div>
         </motion.div>
 

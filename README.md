@@ -15,7 +15,7 @@ Single page desenvolvida com **Next.js (App Router)** e exportada como **site es
  
 ### Seções
  
-- **Início:** apresentação com texto animado e botões para o LinkedIn e o download do currículo.
+- **Início:** apresentação com texto animado e botões para o LinkedIn e o download do currículo em português ou inglês.
 - **Sobre mim:** abas de Stacks, Formação e Experiência.
 - **Projetos:** galeria com filtro por categoria (Todos, API, Web, Vibe Coding e Desktop), com links para o código e para o site de cada projeto.
 - **Contato:** formulário e links de contato.
@@ -63,7 +63,8 @@ portfolio/
 ├── .github/workflows/deploy.yml   # Deploy automático no GitHub Pages
 ├── public/
 │   ├── images/                    # Imagens do site e dos projetos
-│   └── cv.pdf                     # Currículo para download
+│   ├── cv.pdf                     # Currículo em português
+│   └── resume.pdf                 # Currículo em inglês
 ├── src/
 │   ├── app/
 │   │   ├── components/            # Navbar, Hero, About, Projects, Contact, Footer...
