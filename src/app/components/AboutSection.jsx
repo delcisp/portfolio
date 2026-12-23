@@ -146,7 +146,7 @@ const AboutSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="relative md:sticky md:top-28"
+          className="relative"
         >
           <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-[var(--main-red)] to-transparent opacity-20 blur-2xl" />
           <Image
