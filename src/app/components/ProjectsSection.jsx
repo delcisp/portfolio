@@ -6,6 +6,28 @@ import ProjectTag from "./ProjectTag";
 import { asset } from "../../lib/asset";
 
 const projectsData = [
+  {
+    id: 10,
+    title: "Deltask",
+    description:
+      "Gerenciador de tarefas com lista, Kanban, calendário e dashboard, e um assistente de IA que cria e organiza tarefas em português, pedindo confirmação antes de qualquer exclusão ou mudança em lote.",
+    image: "/images/projects/deltask_project.png",
+    tag: ["API", "Web"],
+    techs: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Docker", "Gemini"],
+    gitUrl: "https://github.com/delcisp/deltask",
+    previewUrl: "https://deltask-9hub.onrender.com",
+  },
+  {
+    id: 11,
+    title: "DelMind",
+    description:
+      "Plataforma de gestão e análise de documentos com IA: envio de PDF, DOCX e TXT, organização em coleções e perguntas em linguagem natural com citação das páginas usadas. Arquitetura baseada em RAG, com OCR, embeddings e busca vetorial. A demo online mostra a interface com dados de exemplo.",
+    image: "/images/projects/delmind_project.png",
+    tag: ["Vibe Coding", "Web"],
+    techs: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "pgvector", "Redis", "BullMQ", "Gemini", "Lovable"],
+    gitUrl: "https://github.com/delcisp/delmind",
+    previewUrl: "https://delmind.lovable.app/",
+  },
    {
     id: 1,
     title: "Nice Store",
@@ -56,7 +78,7 @@ const projectsData = [
     image: "/images/projects/amanda_pontes_project.png",
     tag: ["Vibe Coding", "Web"],
     techs: ["Lovable"],
-    gitUrl: "https://github.com/delcisp/nice-store",
+    gitUrl: null,
     previewUrl: "https://amanda-pontes.app/",
   },
 

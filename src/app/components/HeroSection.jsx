@@ -49,26 +49,27 @@ const HeroSection = () => {
             APIs.
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:flex-row">
             <a
               href="https://www.linkedin.com/in/delciane-pinheiro-0a819524b/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[var(--main-red)] via-[var(--hover-red)] to-[var(--main-red)] px-6 py-3 font-medium text-[var(--ice-white)] shadow-[0_0_25px_-8px_var(--main-red)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_35px_-5px_var(--main-red)] sm:w-fit"
+              className="group inline-flex h-14 w-full items-center justify-between gap-4 whitespace-nowrap rounded-full bg-[var(--main-red)] pl-7 pr-2 font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_30px_-10px_var(--main-red)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_16px_36px_-10px_var(--main-red)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hover-red)] active:translate-y-0 sm:w-auto"
             >
               Me contrate
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--main-red)]">
+                <ArrowRightIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
             </a>
-
 
             <a
               href={asset('/cv.pdf')}
               download="CV-Delciane-Pinheiro.pdf"
-              className="w-full rounded-full bg-gradient-to-br from-[var(--main-red)] via-[var(--hover-red)] to-[var(--main-red)] p-1 text-[var(--ice-white)] transition-transform duration-300 hover:scale-[1.03] sm:w-fit"
+              className="group inline-flex h-14 w-full items-center justify-between gap-4 whitespace-nowrap rounded-full border border-white/15 bg-white/5 pl-7 pr-2 font-semibold text-[var(--ice-white)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--main-red)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hover-red)] active:translate-y-0 sm:w-auto"
             >
-              <span className="flex items-center justify-center gap-2 rounded-full bg-[var(--main-black)] px-5 py-2 transition-colors duration-300 hover:bg-[#1f1f1f]">
-                <ArrowDownTrayIcon className="h-4 w-4" />
-                Download CV
+              Download CV
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[var(--hover-red)] transition-colors duration-300 group-hover:bg-[var(--main-red)] group-hover:text-white">
+                <ArrowDownTrayIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" />
               </span>
             </a>
           </div>
