@@ -78,7 +78,7 @@ const projectsData = [
     image: "/images/projects/amanda_pontes_project.png",
     tag: ["Vibe Coding", "Web"],
     techs: ["Lovable"],
-    gitUrl: "https://github.com/delcisp/nice-store",
+    gitUrl: null,
     previewUrl: "https://amanda-pontes.app/",
   },
 
